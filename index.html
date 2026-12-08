@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Anh 1 - Global Success | Ôn Tập Unit 1 – Unit 8</title>
+  <style>
+    :root {
+      --primary: #0ca678;
+      --primary-dark: #087f5b;
+      --accent: #ff758f;
+      --text-main: #2b2d42;
+      --text-muted: #5c677d;
+      --shadow: 0 10px 25px rgba(12, 166, 120, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Quicksand', 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e6fcf5 0%, #fff9db 48%, #fff0f6 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 50px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 14px 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #96f2d7;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clover-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #b2f2bb, #087f5b);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(8, 127, 91, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .brand-text p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: #fff3b0;
+      border: 2px solid #ffd166;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #8d5b00;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 8px rgba(255, 209, 102, 0.3);
+    }
+
+    /* Unit Selector Bar */
+    .unit-bar-wrapper {
+      max-width: 1120px;
+      margin: 18px auto 8px;
+      padding: 0 16px;
+    }
+
+    .unit-bar {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 14px 16px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .unit-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-title-badge {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .phonics-pill {
+      background: #fff0f6;
+      border: 1px solid #fcc2d7;
+      color: #c2255c;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .unit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-chip {
+      border: 2px solid #96f2d7;
+      background: #f8f9fa;
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .unit-chip:hover {
+      border-color: var(--primary);
+      background: #e6fcf5;
+    }
+
+    .unit-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(12, 166, 120, 0.3);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      max-width: 1120px;
+      margin: 14px auto 10px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-btn span.icon {
+      font-size: 1.4rem;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      border-color: #20c997;
+      color: var(--primary-dark);
+      box-shadow: 0 8px 20px rgba(32, 201, 151, 0.25);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Search & Filter Bar inside Vocab */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 12px 16px;
+      border-radius: 18px;
+    }
+
+    .filter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid #96f2d7;
+      font-size: 0.9rem;
+      min-width: 220px;
+      outline: none;
+      font-weight: 600;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .reset-img-all-btn {
+      background: #ffe3e3;
+      color: #c92a2a;
+      border: 1px solid #ffa8a8;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .reset-img-all-btn:hover {
+      background: #ffc9c9;
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Flashcards Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .flashcard {
+      background: transparent;
+      height: 305px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 3px solid #ffffff;
+    }
+
+    .flashcard-front {
+      background: linear-gradient(180deg, #ffffff 0%, #e6fcf5 100%);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(135deg, #fff9db 0%, #ffec99 100%);
+      transform: rotateY(180deg);
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .card-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tag-lesson {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #c3fae8;
+      color: var(--primary-dark);
+    }
+
+    .img-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .upload-img-btn {
+      background: #e7f5ff;
+      color: #1971c2;
+      border: 1px solid #a5d8ff;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: 0.15s;
+    }
+
+    .upload-img-btn:hover {
+      background: #d0ebff;
+      transform: scale(1.04);
+    }
+
+    .del-img-btn {
+      background: #ffe3e3;
+      color: #c92a2a;
+      border: 1px solid #ffa8a8;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+
+    .del-img-btn:hover {
+      background: #ffc9c9;
+    }
+
+    .vocab-media {
+      width: 100%;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .vocab-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    .vocab-custom-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 4px;
+    }
+
+    .vocab-word {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .vocab-phonetic {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .audio-btn {
+      background: #ff758f;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 10px rgba(255, 117, 143, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.06);
+      background: #ff4d6d;
+    }
+
+    .meaning-vi {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #664d03;
+    }
+
+    .example-box {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      color: #5c4400;
+      font-weight: 600;
+    }
+
+    /* Sentence Patterns */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .pattern-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border-top: 8px solid #20c997;
+    }
+
+    .pattern-card.second {
+      border-top-color: #7048e8;
+    }
+
+    .pattern-unit-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #e6fcf5;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pattern-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      background: #e6fcf5;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .pattern-card.second .formula-box {
+      background: #f3f0ff;
+      border-left-color: #7048e8;
+    }
+
+    .dialogue-item {
+      background: #f8f9fa;
+      padding: 11px 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dialogue-text p {
+      font-size: 0.93rem;
+      margin-bottom: 3px;
+    }
+
+    .dialogue-text span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz & Builder Cards */
+    .quiz-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #20c997, #087f5b);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .question-emoji {
+      font-size: 3.3rem;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .question-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #20c997;
+      background: #e6fcf5;
+      transform: translateY(-2px);
+    }
+
+    .option-btn.correct {
+      background: #d8f3dc;
+      border-color: #2ec4b6;
+      color: #1b4332;
+    }
+
+    .option-btn.wrong {
+      background: #ffe5ec;
+      border-color: #ff4d6d;
+      color: #800f2f;
+    }
+
+    /* Sentence Builder */
+    .word-bank, .answer-zone {
+      min-height: 58px;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .answer-zone {
+      background: #e6fcf5;
+      border: 2px dashed #20c997;
+    }
+
+    .word-bank {
+      background: #fff9db;
+      border: 2px solid #ffe066;
+    }
+
+    .word-tile {
+      background: #ffffff;
+      border: 2px solid #20c997;
+      color: var(--primary-dark);
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+      transition: transform 0.15s;
+      user-select: none;
+    }
+
+    .word-tile:hover {
+      transform: scale(1.05);
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ca678, #087f5b);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(12, 166, 120, 0.3);
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text-main);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #087f5b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-text h1 {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="clover-badge">🍀</div>
+        <div class="brand-text">
+          <h1>Tiếng Anh 1 – Global Success</h1>
+          <p>Ôn Tập Đúng Từ Vựng & Mẫu Câu (Unit 1 – Unit 8)</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="score-pill">
+          <span>⭐ Điểm sao:</span>
+          <span id="total-stars">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- UNIT FILTER BAR -->
+  <div class="unit-bar-wrapper">
+    <div class="unit-bar">
+      <div class="unit-bar-top">
+        <div class="unit-title-badge">
+          <span>📚 Bài học:</span>
+          <span id="current-unit-name" style="color: #087f5b;">Tất cả (Unit 1 – Unit 8)</span>
+          <span id="current-phonics-badge" class="phonics-pill" style="display:none;"></span>
+        </div>
+        <div class="speed-control">
+          <span>🔊 Tốc độ đọc:</span>
+          <select id="speech-rate" style="padding: 5px 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 700;">
+            <option value="0.75">Chậm (0.75x)</option>
+            <option value="0.9" selected>Chuẩn lớp 1 (0.9x)</option>
+          </select>
+        </div>
+      </div>
+      <div class="unit-chips" id="unit-chips"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('vocab', this)">
+      <span class="icon">🗂️</span>
+      <span>1. Từ Vựng (<span id="vocab-count">0</span>)</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('patterns', this)">
+      <span class="icon">💬</span>
+      <span>2. Mẫu Câu (<span id="pattern-count">0</span>)</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">
+      <span class="icon">🎯</span>
+      <span>3. Trắc Nghiệm (<span id="quiz-total-badge">0</span>)</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('builder', this)">
+      <span class="icon">🧩</span>
+      <span>4. Ghép Câu (<span id="builder-total-badge">0</span>)</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: VOCABULARY -->
+    <section id="vocab" class="section active">
+      <div class="filter-bar">
+        <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">
+          💡 Chạm vào thẻ để lật xem nghĩa • Bấm <b>🖼️ Ảnh</b> trên từng thẻ để tải ảnh minh họa riêng (tự động lưu).
+        </span>
+        <div class="filter-actions">
+          <input type="text" id="vocab-search" class="search-input" placeholder="🔍 Tìm từ tiếng Anh hoặc tiếng Việt..." oninput="renderVocab()" />
+          <button class="reset-img-all-btn" id="clear-all-imgs-btn" onclick="clearAllCustomImages()" style="display:none;">🗑️ Xóa ảnh đã tải (<span id="custom-img-count">0</span>)</button>
+        </div>
+      </div>
+      <input type="file" id="card-image-input" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </section>
+
+    <!-- TAB 2: SENTENCE PATTERNS -->
+    <section id="patterns" class="section">
+      <div class="pattern-grid" id="pattern-grid"></div>
+    </section>
+
+    <!-- TAB 3: MULTIPLE CHOICE QUIZ -->
+    <section id="quiz" class="section">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span style="font-weight: 800; color: var(--primary-dark);" id="quiz-counter">Câu 1 / 3</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn-secondary" style="padding: 6px 14px; font-size: 0.84rem;" onclick="initQuiz(true)">🔀 Đổi thứ tự câu</button>
+            <button class="audio-btn" id="quiz-audio-btn" onclick="speakCurrentQuiz()">🔊 Nghe câu</button>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quiz-progress"></div>
+        </div>
+        <div class="question-box">
+          <div class="question-emoji" id="quiz-emoji">🎯</div>
+          <div class="question-text" id="quiz-question">Loading...</div>
+          <div class="question-sub" id="quiz-hint">Chọn đáp án đúng nhất</div>
+        </div>
+        <div class="options-grid" id="quiz-options"></div>
+        <div class="feedback-banner" id="quiz-feedback"></div>
+        <div class="action-row">
+          <button class="btn-primary" id="quiz-next-btn" style="display:none;" onclick="nextQuiz()">Câu tiếp theo ➜</button>
+          <button class="btn-secondary" id="quiz-restart-btn" style="display:none;" onclick="initQuiz(true)">🔄 Làm lượt mới</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SENTENCE BUILDER -->
+    <section id="builder" class="section">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span style="font-weight: 800; color: var(--primary-dark);" id="builder-counter">Câu 1 / 3</span>
+          <button class="btn-secondary" style="padding: 6px 14px; font-size: 0.84rem;" onclick="initBuilder(true)">🔀 Đổi thứ tự câu</button>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="builder-progress"></div>
+        </div>
+        <div class="question-box">
+          <div class="question-emoji" id="builder-emoji">🧩</div>
+          <div class="question-text" id="builder-vi">Nghĩa tiếng Việt</div>
+          <div class="question-sub">Bấm vào từng từ bên dưới để đưa lên khung trả lời</div>
+        </div>
+
+        <div class="answer-zone" id="answer-zone"></div>
+        <div class="word-bank" id="word-bank"></div>
+
+        <div class="feedback-banner" id="builder-feedback"></div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="resetCurrentBuilder()">↺ Xếp lại</button>
+          <button class="btn-primary" id="builder-check-btn" onclick="checkBuilder()">✅ Kiểm tra</button>
+          <button class="btn-primary" id="builder-next-btn" style="display:none;" onclick="nextBuilder()">Câu tiếp theo ➜</button>
+          <button class="btn-secondary" id="builder-restart-btn" style="display:none;" onclick="initBuilder(true)">🔄 Làm lượt mới</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast-msg">Đã lưu ảnh vào trình duyệt!</div>
+
+  <script>
+    // --- LOCAL STORAGE KEY FOR CUSTOM CARD IMAGES ---
+    const STORAGE_KEY_IMAGES = "gs1_u1_u8_exact_vocab_images_v1";
+    let customImagesMap = {};
+    let pendingUploadKey = null;
+
+    function loadCustomImages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_IMAGES);
+        customImagesMap = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        console.warn("Không thể đọc localStorage:", e);
+        customImagesMap = {};
+      }
+      updateCustomImageCounter();
+    }
+
+    function saveCustomImages() {
+      try {
+        localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(customImagesMap));
+        updateCustomImageCounter();
+        return true;
+      } catch (e) {
+        alert("Bộ nhớ trình duyệt đã đầy! Cô vui lòng xóa bớt ảnh cũ hoặc dùng ảnh dung lượng nhỏ hơn.");
+        return false;
+      }
+    }
+
+    function updateCustomImageCounter() {
+      const count = Object.keys(customImagesMap).length;
+      const btn = document.getElementById('clear-all-imgs-btn');
+      const span = document.getElementById('custom-img-count');
+      if (span) span.textContent = count;
+      if (btn) btn.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+
+    function getVocabKey(item) {
+      return `u${item.unit}_${item.word.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+    }
+
+    function triggerImageUpload(cardKey) {
+      pendingUploadKey = cardKey;
+      const input = document.getElementById('card-image-input');
+      input.value = '';
+      input.click();
+    }
+
+    function compressImageFile(file, maxWidth = 340, maxHeight = 260, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth || height > maxHeight) {
+              const ratio = Math.min(maxWidth / width, maxHeight / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/webp', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !pendingUploadKey) return;
+
+      try {
+        const compressedDataUrl = await compressImageFile(file);
+        customImagesMap[pendingUploadKey] = compressedDataUrl;
+        if (saveCustomImages()) {
+          renderVocab();
+          showToast("✅ Đã lưu ảnh minh họa cho thẻ từ!");
+        }
+      } catch (err) {
+        alert("Không thể xử lý tệp ảnh này. Vui lòng chọn ảnh định dạng JPG, PNG hoặc WEBP.");
+      } finally {
+        pendingUploadKey = null;
+      }
+    }
+
+    function removeCardImage(cardKey) {
+      delete customImagesMap[cardKey];
+      saveCustomImages();
+      renderVocab();
+      showToast("🗑️ Đã khôi phục biểu tượng mặc định.");
+    }
+
+    function clearAllCustomImages() {
+      if (!confirm("Cô có chắc muốn xóa toàn bộ ảnh đã tải lên để quay về biểu tượng mặc định không?")) return;
+      customImagesMap = {};
+      saveCustomImages();
+      renderVocab();
+      showToast("🗑️ Đã xóa toàn bộ ảnh tùy chỉnh.");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // --- EXACT UNIT METADATA FROM GRADE 1 TABLE ---
+    const unitsInfo = [
+      { id: "all", label: "Tất cả (U1–U8)", fullTitle: "Tất cả (Unit 1 – Unit 8)", phonics: "" },
+      { id: 1, label: "Unit 1", fullTitle: "Unit 1: In the school playground", phonics: "Phonics: Bb" },
+      { id: 2, label: "Unit 2", fullTitle: "Unit 2: In the dining room", phonics: "Phonics: Cc" },
+      { id: 3, label: "Unit 3", fullTitle: "Unit 3: At the street market", phonics: "Phonics: Aa" },
+      { id: 4, label: "Unit 4", fullTitle: "Unit 4: In the bedroom", phonics: "Phonics: Dd" },
+      { id: 5, label: "Unit 5", fullTitle: "Unit 5: At the fish and chip shop", phonics: "Phonics: Ii" },
+      { id: 6, label: "Unit 6", fullTitle: "Unit 6: In the classroom", phonics: "Phonics: Ee" },
+      { id: 7, label: "Unit 7", fullTitle: "Unit 7: In the garden", phonics: "Phonics: Gg" },
+      { id: 8, label: "Unit 8", fullTitle: "Unit 8: In the park", phonics: "Phonics: Hh" }
+    ];
+
+    // --- EXACT VOCABULARY FROM GRADE 1 TABLE (31 WORDS) ---
+    const allVocab = [
+      // Unit 1: In the school playground (Bb) — ball, bike, book
+      { unit: 1, word: "ball", phonetic: "/bɔːl/", vi: "quả bóng", emoji: "⚽", ex: "Hi, I'm Bill. Here's a ball." },
+      { unit: 1, word: "bike", phonetic: "/baɪk/", vi: "xe đạp", emoji: "🚲", ex: "Bye, Bill! Look at the bike." },
+      { unit: 1, word: "book", phonetic: "/bʊk/", vi: "quyển sách", emoji: "📘", ex: "Hi, I'm Bill. This is a book." },
+
+      // Unit 2: In the dining room (Cc) — cake, car, cat, cup
+      { unit: 2, word: "cake", phonetic: "/keɪk/", vi: "bánh ngọt", emoji: "🎂", ex: "I have a cake." },
+      { unit: 2, word: "car", phonetic: "/kɑːr/", vi: "xe ô tô", emoji: "🚗", ex: "I have a car." },
+      { unit: 2, word: "cat", phonetic: "/kæt/", vi: "con mèo", emoji: "🐱", ex: "I see a cat." },
+      { unit: 2, word: "cup", phonetic: "/kʌp/", vi: "cái cốc / tách", emoji: "☕", ex: "I have a cup." },
+
+      // Unit 3: At the street market (Aa) — apple, bag, can, hat
+      { unit: 3, word: "apple", phonetic: "/ˈæp.əl/", vi: "quả táo", emoji: "🍎", ex: "This is an apple." },
+      { unit: 3, word: "bag", phonetic: "/bæɡ/", vi: "cái túi / cặp", emoji: "👜", ex: "This is my bag." },
+      { unit: 3, word: "can", phonetic: "/kæn/", vi: "lon / hộp thiếc", emoji: "🥫", ex: "This is a can." },
+      { unit: 3, word: "hat", phonetic: "/hæt/", vi: "cái mũ", emoji: "👒", ex: "This is my hat." },
+
+      // Unit 4: In the bedroom (Dd) — desk, dog, door, duck
+      { unit: 4, word: "desk", phonetic: "/desk/", vi: "bàn học", emoji: "🪑📖", ex: "This is a desk." },
+      { unit: 4, word: "dog", phonetic: "/dɒɡ/", vi: "con chó", emoji: "🐶", ex: "This is a dog." },
+      { unit: 4, word: "door", phonetic: "/dɔːr/", vi: "cánh cửa", emoji: "🚪", ex: "This is a door." },
+      { unit: 4, word: "duck", phonetic: "/dʌk/", vi: "con vịt", emoji: "🦆", ex: "This is a duck." },
+
+      // Unit 5: At the fish and chip shop (Ii) — chicken, chips, fish, milk
+      { unit: 5, word: "chicken", phonetic: "/ˈtʃɪk.ɪn/", vi: "thịt gà", emoji: "🍗", ex: "I like chicken." },
+      { unit: 5, word: "chips", phonetic: "/tʃɪps/", vi: "khoai tây chiên", emoji: "🍟", ex: "I like chips." },
+      { unit: 5, word: "fish", phonetic: "/fɪʃ/", vi: "cá", emoji: "🐟", ex: "I like fish." },
+      { unit: 5, word: "milk", phonetic: "/mɪlk/", vi: "sữa", emoji: "🥛", ex: "I like milk." },
+
+      // Unit 6: In the classroom (Ee) — bell, pen, pencil, red
+      { unit: 6, word: "bell", phonetic: "/bel/", vi: "cái chuông", emoji: "🔔", ex: "It's a bell." },
+      { unit: 6, word: "pen", phonetic: "/pen/", vi: "cây bút mực", emoji: "🖊️", ex: "It's a red pen." },
+      { unit: 6, word: "pencil", phonetic: "/ˈpen.səl/", vi: "cây bút chì", emoji: "✏️", ex: "It's a pencil." },
+      { unit: 6, word: "red", phonetic: "/red/", vi: "màu đỏ", emoji: "🔴", ex: "It's a red pen." },
+
+      // Unit 7: In the garden (Gg) — garden, gate, girl, goat
+      { unit: 7, word: "garden", phonetic: "/ˈɡɑː.dən/", vi: "khu vườn", emoji: "🌻🏡", ex: "There's a garden." },
+      { unit: 7, word: "gate", phonetic: "/ɡeɪt/", vi: "cái cổng", emoji: "🚪🌿", ex: "There's a gate." },
+      { unit: 7, word: "girl", phonetic: "/ɡɜːl/", vi: "cô bé / bạn gái", emoji: "👧", ex: "There's a girl." },
+      { unit: 7, word: "goat", phonetic: "/ɡəʊt/", vi: "con dê", emoji: "🐐", ex: "There's a goat." },
+
+      // Unit 8: In the park (Hh) — hair, hand, head, horse
+      { unit: 8, word: "hair", phonetic: "/heər/", vi: "mái tóc", emoji: "💇‍♀️", ex: "Touch your hair." },
+      { unit: 8, word: "hand", phonetic: "/hænd/", vi: "bàn tay", emoji: "✋", ex: "Touch your hand." },
+      { unit: 8, word: "head", phonetic: "/hed/", vi: "cái đầu", emoji: "🗣️", ex: "Touch your head." },
+      { unit: 8, word: "horse", phonetic: "/hɔːs/", vi: "con ngựa", emoji: "🐎", ex: "Look at the horse." }
+    ];
+
+    // --- EXACT SENTENCE PATTERNS FROM GRADE 1 TABLE (UNIT 1 – UNIT 8) ---
+    const allPatterns = [
+      {
+        unit: 1,
+        phonics: "Bb",
+        title: "👋 Chào hỏi & tạm biệt (Unit 1 – In the school playground)",
+        formula: "<b>Chào:</b> Hi, I'm Bill.<br><b>Tạm biệt:</b> Bye, Bill.",
+        dialogues: [
+          { a: "Hi, I'm Bill.", b: "Hi, Bill!", vi: "Chào, mình là Bill. – Chào Bill!" },
+          { a: "Bye, Bill.", b: "Bye!", vi: "Tạm biệt Bill. – Tạm biệt!" }
+        ]
+      },
+      {
+        unit: 2,
+        phonics: "Cc",
+        title: "🚗 Nói mình có đồ vật gì (Unit 2 – In the dining room)",
+        formula: "<b>Mẫu câu:</b> I have a car.<br><i>Mở rộng:</i> I have a cake / cup.",
+        dialogues: [
+          { a: "I have a car.", b: "I have a cake.", vi: "Mình có một chiếc ô tô. – Mình có một chiếc bánh." },
+          { a: "I have a cup.", b: "Nice!", vi: "Mình có một cái cốc. – Đẹp quá!" }
+        ]
+      },
+      {
+        unit: 3,
+        phonics: "Aa",
+        title: "👜 Giới thiệu đồ vật của mình (Unit 3 – At the street market)",
+        formula: "<b>Mẫu câu:</b> This is my bag.<br><i>Mở rộng:</i> This is my hat.",
+        dialogues: [
+          { a: "This is my bag.", b: "This is my hat.", vi: "Đây là túi của mình. – Đây là mũ của mình." },
+          { a: "This is my bag.", b: "It's nice!", vi: "Đây là túi của mình. – Đẹp quá!" }
+        ]
+      },
+      {
+        unit: 4,
+        phonics: "Dd",
+        title: "🐶 Chỉ và nói đây là sự vật / con vật gì (Unit 4 – In the bedroom)",
+        formula: "<b>Mẫu câu:</b> This is a dog.<br><i>Mở rộng:</i> This is a desk / door / duck.",
+        dialogues: [
+          { a: "This is a dog.", b: "Look! This is a duck.", vi: "Đây là một con chó. – Nhìn kìa! Đây là một con vịt." },
+          { a: "This is a desk.", b: "Yes, this is a desk.", vi: "Đây là một cái bàn. – Đúng rồi." }
+        ]
+      },
+      {
+        unit: 5,
+        phonics: "Ii",
+        title: "🥛 Nói mình thích đồ ăn / thức uống gì (Unit 5 – At the fish and chip shop)",
+        formula: "<b>Mẫu câu:</b> I like milk.<br><i>Mở rộng:</i> I like chicken / chips / fish.",
+        dialogues: [
+          { a: "I like milk.", b: "I like chicken.", vi: "Mình thích sữa. – Mình thích thịt gà." },
+          { a: "I like chips.", b: "I like fish, too.", vi: "Mình thích khoai tây chiên. – Mình cũng thích cá." }
+        ]
+      },
+      {
+        unit: 6,
+        phonics: "Ee",
+        title: "🖊️ Nói đây là đồ vật có màu gì (Unit 6 – In the classroom)",
+        formula: "<b>Mẫu câu:</b> It's a red pen.<br><i>Từ liên quan:</i> bell, pen, pencil, red.",
+        dialogues: [
+          { a: "It's a red pen.", b: "Look! A pencil.", vi: "Đó là một cây bút màu đỏ. – Nhìn kìa! Một cây bút chì." },
+          { a: "It's a red pen.", b: "I like it.", vi: "Đó là một cây bút màu đỏ. – Mình thích nó." }
+        ]
+      },
+      {
+        unit: 7,
+        phonics: "Gg",
+        title: "🌻 Nói có sự vật / con người ở đâu (Unit 7 – In the garden)",
+        formula: "<b>Mẫu câu:</b> There's a garden.<br><i>Mở rộng:</i> There's a gate / girl / goat.",
+        dialogues: [
+          { a: "There's a garden.", b: "There's a gate.", vi: "Có một khu vườn. – Có một cái cổng." },
+          { a: "There's a girl.", b: "There's a goat.", vi: "Có một cô bé. – Có một con dê." }
+        ]
+      },
+      {
+        unit: 8,
+        phonics: "Hh",
+        title: "💇‍♀️ Ra hiệu lệnh chạm vào bộ phận cơ thể (Unit 8 – In the park)",
+        formula: "<b>Mẫu câu:</b> Touch your hair.<br><i>Mở rộng:</i> Touch your hand / head.",
+        dialogues: [
+          { a: "Touch your hair.", b: "OK!", vi: "Chạm vào tóc của bạn. – Được!" },
+          { a: "Touch your hand.", b: "Touch your head.", vi: "Chạm vào tay của bạn. – Chạm vào đầu của bạn." }
+        ]
+      }
+    ];
+
+    // --- QUIZ BANK: 3 QUESTIONS PER UNIT (8 UNITS x 3 = 24 QUESTIONS) ---
+    const allQuizQuestions = [
+      // UNIT 1 (Bb: ball, bike, book)
+      { unit: 1, emoji: "⚽", q: "Hi, I'm Bill. Here's a ______.", audio: "Hi, I am Bill. Here is a ball.", options: ["ball", "cake", "bag", "dog"], answer: 0, explain: "Unit 1 (Bb): 'ball' = quả bóng." },
+      { unit: 1, emoji: "🚲", q: "Bye, Bill! Look at the ______.", audio: "Bye, Bill! Look at the bike.", options: ["bike", "cup", "hat", "duck"], answer: 0, explain: "Unit 1 (Bb): 'bike' = xe đạp." },
+      { unit: 1, emoji: "📘", q: "Hi, I'm Bill. This is a ______.", audio: "Hi, I am Bill. This is a book.", options: ["book", "car", "apple", "milk"], answer: 0, explain: "Unit 1 (Bb): 'book' = quyển sách." },
+
+      // UNIT 2 (Cc: cake, car, cat, cup)
+      { unit: 2, emoji: "🚗", q: "I have a ______.", audio: "I have a car.", options: ["car", "ball", "desk", "pen"], answer: 0, explain: "Unit 2 (Cc): 'I have a car.' = Mình có một chiếc ô tô." },
+      { unit: 2, emoji: "🎂", q: "I have a ______.", audio: "I have a cake.", options: ["cake", "book", "bag", "fish"], answer: 0, explain: "Unit 2 (Cc): 'cake' = bánh ngọt." },
+      { unit: 2, emoji: "🐱", q: "I see a ______.", audio: "I see a cat.", options: ["cat", "hat", "door", "goat"], answer: 0, explain: "Unit 2 (Cc): 'cat' = con mèo." },
+
+      // UNIT 3 (Aa: apple, bag, can, hat)
+      { unit: 3, emoji: "👜", q: "This is my ______.", audio: "This is my bag.", options: ["bag", "bike", "cake", "bell"], answer: 0, explain: "Unit 3 (Aa): 'This is my bag.' = Đây là túi của mình." },
+      { unit: 3, emoji: "🍎", q: "This is an ______.", audio: "This is an apple.", options: ["apple", "cup", "dog", "hair"], answer: 0, explain: "Unit 3 (Aa): 'apple' = quả táo." },
+      { unit: 3, emoji: "👒", q: "This is my ______.", audio: "This is my hat.", options: ["hat", "book", "chips", "gate"], answer: 0, explain: "Unit 3 (Aa): 'hat' = cái mũ." },
+
+      // UNIT 4 (Dd: desk, dog, door, duck)
+      { unit: 4, emoji: "🐶", q: "This is a ______.", audio: "This is a dog.", options: ["dog", "car", "apple", "pencil"], answer: 0, explain: "Unit 4 (Dd): 'This is a dog.' = Đây là một con chó." },
+      { unit: 4, emoji: "🦆", q: "This is a ______.", audio: "This is a duck.", options: ["duck", "ball", "hat", "milk"], answer: 0, explain: "Unit 4 (Dd): 'duck' = con vịt." },
+      { unit: 4, emoji: "🪑📖", q: "This is a ______.", audio: "This is a desk.", options: ["desk", "cake", "bag", "horse"], answer: 0, explain: "Unit 4 (Dd): 'desk' = bàn học." },
+
+      // UNIT 5 (Ii: chicken, chips, fish, milk)
+      { unit: 5, emoji: "🥛", q: "I like ______.", audio: "I like milk.", options: ["milk", "bike", "dog", "pen"], answer: 0, explain: "Unit 5 (Ii): 'I like milk.' = Mình thích sữa." },
+      { unit: 5, emoji: "🍗", q: "I like ______.", audio: "I like chicken.", options: ["chicken", "book", "hat", "garden"], answer: 0, explain: "Unit 5 (Ii): 'chicken' = thịt gà." },
+      { unit: 5, emoji: "🍟", q: "I like ______.", audio: "I like chips.", options: ["chips", "cup", "door", "hand"], answer: 0, explain: "Unit 5 (Ii): 'chips' = khoai tây chiên." },
+
+      // UNIT 6 (Ee: bell, pen, pencil, red)
+      { unit: 6, emoji: "🖊️", q: "It's a ______ pen.", audio: "It is a red pen.", options: ["red", "big", "blue", "tall"], answer: 0, explain: "Unit 6 (Ee): 'It's a red pen.' = Đó là một cây bút màu đỏ." },
+      { unit: 6, emoji: "🔔", q: "It's a ______.", audio: "It is a bell.", options: ["bell", "ball", "apple", "fish"], answer: 0, explain: "Unit 6 (Ee): 'bell' = cái chuông." },
+      { unit: 6, emoji: "✏️", q: "It's a ______.", audio: "It is a pencil.", options: ["pencil", "car", "duck", "goat"], answer: 0, explain: "Unit 6 (Ee): 'pencil' = cây bút chì." },
+
+      // UNIT 7 (Gg: garden, gate, girl, goat)
+      { unit: 7, emoji: "🌻🏡", q: "There's a ______.", audio: "There is a garden.", options: ["garden", "bike", "hat", "milk"], answer: 0, explain: "Unit 7 (Gg): 'There's a garden.' = Có một khu vườn." },
+      { unit: 7, emoji: "🚪🌿", q: "There's a ______.", audio: "There is a gate.", options: ["gate", "cake", "desk", "pen"], answer: 0, explain: "Unit 7 (Gg): 'gate' = cái cổng." },
+      { unit: 7, emoji: "🐐", q: "There's a ______.", audio: "There is a goat.", options: ["goat", "book", "bag", "head"], answer: 0, explain: "Unit 7 (Gg): 'goat' = con dê." },
+
+      // UNIT 8 (Hh: hair, hand, head, horse)
+      { unit: 8, emoji: "💇‍♀️", q: "Touch your ______.", audio: "Touch your hair.", options: ["hair", "car", "dog", "chips"], answer: 0, explain: "Unit 8 (Hh): 'Touch your hair.' = Chạm vào tóc của bạn." },
+      { unit: 8, emoji: "✋", q: "Touch your ______.", audio: "Touch your hand.", options: ["hand", "ball", "apple", "bell"], answer: 0, explain: "Unit 8 (Hh): 'hand' = bàn tay." },
+      { unit: 8, emoji: "🗣️", q: "Touch your ______.", audio: "Touch your head.", options: ["head", "cup", "duck", "girl"], answer: 0, explain: "Unit 8 (Hh): 'head' = cái đầu." }
+    ];
+
+    // --- BUILDER BANK: 3 SENTENCES PER UNIT (8 UNITS x 3 = 24 SENTENCES) ---
+    const allBuilderSentences = [
+      // UNIT 1
+      { unit: 1, emoji: "👋", vi: "Chào, mình là Bill.", words: ["Hi,", "I'm", "Bill."] },
+      { unit: 1, emoji: "👋", vi: "Tạm biệt Bill.", words: ["Bye,", "Bill."] },
+      { unit: 1, emoji: "⚽", vi: "Đây là một quả bóng.", words: ["This", "is", "a", "ball."] },
+
+      // UNIT 2
+      { unit: 2, emoji: "🚗", vi: "Mình có một chiếc ô tô.", words: ["I", "have", "a", "car."] },
+      { unit: 2, emoji: "🎂", vi: "Mình có một chiếc bánh.", words: ["I", "have", "a", "cake."] },
+      { unit: 2, emoji: "☕", vi: "Mình có một cái cốc.", words: ["I", "have", "a", "cup."] },
+
+      // UNIT 3
+      { unit: 3, emoji: "👜", vi: "Đây là túi của mình.", words: ["This", "is", "my", "bag."] },
+      { unit: 3, emoji: "👒", vi: "Đây là mũ của mình.", words: ["This", "is", "my", "hat."] },
+      { unit: 3, emoji: "🍎", vi: "Đây là một quả táo.", words: ["This", "is", "an", "apple."] },
+
+      // UNIT 4
+      { unit: 4, emoji: "🐶", vi: "Đây là một con chó.", words: ["This", "is", "a", "dog."] },
+      { unit: 4, emoji: "🦆", vi: "Đây là một con vịt.", words: ["This", "is", "a", "duck."] },
+      { unit: 4, emoji: "🪑📖", vi: "Đây là một cái bàn.", words: ["This", "is", "a", "desk."] },
+
+      // UNIT 5
+      { unit: 5, emoji: "🥛", vi: "Mình thích sữa.", words: ["I", "like", "milk."] },
+      { unit: 5, emoji: "🍗", vi: "Mình thích thịt gà.", words: ["I", "like", "chicken."] },
+      { unit: 5, emoji: "🐟", vi: "Mình thích cá.", words: ["I", "like", "fish."] },
+
+      // UNIT 6
+      { unit: 6, emoji: "🖊️", vi: "Đó là một cây bút màu đỏ.", words: ["It's", "a", "red", "pen."] },
+      { unit: 6, emoji: "🔔", vi: "Đó là một cái chuông.", words: ["It's", "a", "bell."] },
+      { unit: 6, emoji: "✏️", vi: "Đó là một cây bút chì.", words: ["It's", "a", "pencil."] },
+
+      // UNIT 7
+      { unit: 7, emoji: "🌻🏡", vi: "Có một khu vườn.", words: ["There's", "a", "garden."] },
+      { unit: 7, emoji: "🚪🌿", vi: "Có một cái cổng.", words: ["There's", "a", "gate."] },
+      { unit: 7, emoji: "🐐", vi: "Có một con dê.", words: ["There's", "a", "goat."] },
+
+      // UNIT 8
+      { unit: 8, emoji: "💇‍♀️", vi: "Chạm vào tóc của bạn.", words: ["Touch", "your", "hair."] },
+      { unit: 8, emoji: "✋", vi: "Chạm vào tay của bạn.", words: ["Touch", "your", "hand."] },
+      { unit: 8, emoji: "🗣️", vi: "Chạm vào đầu của bạn.", words: ["Touch", "your", "head."] }
+    ];
+
+    // --- GLOBAL STATE ---
+    let selectedUnit = "all";
+    let stars = 0;
+
+    let activeQuizList = [];
+    let currentQuizIdx = 0;
+    let quizAnswered = false;
+
+    let activeBuilderList = [];
+    let currentBuilderIdx = 0;
+    let selectedWords = [];
+    let availableWords = [];
+
+    // --- AUDIO (TTS) ---
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert("Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      const rateEl = document.getElementById('speech-rate');
+      utter.rate = rateEl ? parseFloat(rateEl.value) : 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function addStars(points) {
+      stars += points;
+      document.getElementById('total-stars').textContent = stars;
+    }
+
+    // --- UNIT CHIPS & FILTERING ---
+    function renderUnitChips() {
+      const container = document.getElementById('unit-chips');
+      container.innerHTML = '';
+      unitsInfo.forEach(u => {
+        const btn = document.createElement('button');
+        btn.className = 'unit-chip' + (selectedUnit === u.id ? ' active' : '');
+        btn.textContent = u.label;
+        btn.onclick = () => selectUnit(u.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectUnit(unitId) {
+      selectedUnit = unitId;
+      const unitObj = unitsInfo.find(u => u.id === unitId);
+      document.getElementById('current-unit-name').textContent = unitObj ? unitObj.fullTitle : '';
+
+      const phonicsBadge = document.getElementById('current-phonics-badge');
+      if (unitObj && unitObj.phonics) {
+        phonicsBadge.textContent = unitObj.phonics;
+        phonicsBadge.style.display = 'inline-block';
+      } else {
+        phonicsBadge.style.display = 'none';
+      }
+
+      renderUnitChips();
+      renderVocab();
+      renderPatterns();
+      initQuiz(false);
+      initBuilder(false);
+    }
+
+    // --- TABS ---
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // --- VOCABULARY ---
+    function renderVocab() {
+      const grid = document.getElementById('vocab-grid');
+      const query = document.getElementById('vocab-search').value.trim().toLowerCase();
+      grid.innerHTML = '';
+
+      let list = selectedUnit === 'all' ? allVocab : allVocab.filter(v => v.unit === selectedUnit);
+      if (query) {
+        list = list.filter(v => v.word.toLowerCase().includes(query) || v.vi.toLowerCase().includes(query));
+      }
+
+      document.getElementById('vocab-count').textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 30px; color: var(--text-muted); font-weight:700;">Không tìm thấy từ vựng phù hợp.</p>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const cardKey = getVocabKey(item);
+        const savedImg = customImagesMap[cardKey];
+
+        const card = document.createElement('div');
+        card.className = 'flashcard';
+        card.onclick = () => card.classList.toggle('flipped');
+
+        const mediaHTML = savedImg
+          ? `<img src="${savedImg}" alt="${item.word}" class="vocab-custom-img" />`
+          : `<div class="vocab-emoji">${item.emoji}</div>`;
+
+        const delBtnHTML = savedImg
+          ? `<button class="del-img-btn" title="Xóa ảnh để quay về icon mặc định" onclick="event.stopPropagation(); removeCardImage('${cardKey}')">✕</button>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <div class="card-top-row">
+                <span class="tag-lesson">Unit ${item.unit}</span>
+                <div class="img-tools">
+                  <button class="upload-img-btn" title="Tải ảnh từ máy tính" onclick="event.stopPropagation(); triggerImageUpload('${cardKey}')">🖼️ Ảnh</button>
+                  ${delBtnHTML}
+                </div>
+              </div>
+              <div class="vocab-media">${mediaHTML}</div>
+              <div>
+                <div class="vocab-word">${item.word}</div>
+                <div class="vocab-phonetic">${item.phonetic}</div>
+              </div>
+              <button class="audio-btn" onclick="event.stopPropagation(); speakText('${item.word.replace(/'/g, "\\'")}')">🔊 Nghe</button>
+            </div>
+            <div class="flashcard-back">
+              <div class="meaning-vi">${item.vi}</div>
+              <div class="example-box">"${item.ex}"</div>
+              <button class="audio-btn" onclick="event.stopPropagation(); speakText('${item.ex.replace(/'/g, "\\'")}')">🔊 Nghe ví dụ</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- PATTERNS ---
+    function renderPatterns() {
+      const grid = document.getElementById('pattern-grid');
+      grid.innerHTML = '';
+
+      const list = selectedUnit === 'all' ? allPatterns : allPatterns.filter(p => p.unit === selectedUnit);
+      document.getElementById('pattern-count').textContent = list.length;
+
+      list.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'pattern-card' + (idx % 2 === 1 ? ' second' : '');
+
+        let dialoguesHTML = p.dialogues.map(d => {
+          const fullSpeech = `${d.a} ${d.b}`.replace(/'/g, "\\'");
+          return `
+            <div class="dialogue-item">
+              <div class="dialogue-text">
+                <p><b>A:</b> ${d.a}</p>
+                <p><b>B:</b> ${d.b}</p>
+                <span>${d.vi}</span>
+              </div>
+              <button class="audio-btn" onclick="speakText('${fullSpeech}')">🔊 Nghe</button>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <span class="pattern-unit-label">Unit ${p.unit} • Phonics: ${p.phonics}</span>
+          <div class="pattern-title">${p.title}</div>
+          <div class="formula-box">${p.formula}</div>
+          ${dialoguesHTML}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- QUIZ ---
+    function initQuiz(shuffle = true) {
+      let pool = selectedUnit === 'all' ? [...allQuizQuestions] : allQuizQuestions.filter(q => q.unit === selectedUnit);
+      if (shuffle || selectedUnit === 'all') {
+        pool.sort(() => Math.random() - 0.5);
+      }
+      activeQuizList = selectedUnit === 'all' ? pool.slice(0, 10) : pool;
+      document.getElementById('quiz-total-badge').textContent = activeQuizList.length;
+      currentQuizIdx = 0;
+      document.getElementById('quiz-restart-btn').style.display = 'none';
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      quizAnswered = false;
+      const item = activeQuizList[currentQuizIdx];
+      document.getElementById('quiz-counter').textContent = `Câu ${currentQuizIdx + 1} / ${activeQuizList.length} (Unit ${item.unit})`;
+      document.getElementById('quiz-progress').style.width = `${(currentQuizIdx / activeQuizList.length) * 100}%`;
+      document.getElementById('quiz-emoji').textContent = item.emoji;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').style.display = 'none';
+      document.getElementById('quiz-next-btn').style.display = 'none';
+
+      const optGrid = document.getElementById('quiz-options');
+      optGrid.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => checkQuizAnswer(idx, btn);
+        optGrid.appendChild(btn);
+      });
+    }
+
+    function speakCurrentQuiz() {
+      if (activeQuizList[currentQuizIdx]) {
+        speakText(activeQuizList[currentQuizIdx].audio);
+      }
+    }
+
+    function checkQuizAnswer(selectedIdx, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = activeQuizList[currentQuizIdx];
+      const allBtns = document.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('quiz-feedback');
+
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === item.answer) {
+        btn.classList.add('correct');
+        feedback.style.display = 'block';
+        feedback.style.background = '#d8f3dc';
+        feedback.style.color = '#1b4332';
+        feedback.textContent = `🎉 Chính xác! (+10 sao) — ${item.explain}`;
+        addStars(10);
+        speakText(item.audio);
+      } else {
+        btn.classList.add('wrong');
+        allBtns[item.answer].classList.add('correct');
+        feedback.style.display = 'block';
+        feedback.style.background = '#ffe5ec';
+        feedback.style.color = '#800f2f';
+        feedback.textContent = `💡 Chưa đúng rồi! Đáp án đúng là ${item.options[item.answer]}. (${item.explain})`;
+      }
+
+      if (currentQuizIdx < activeQuizList.length - 1) {
+        document.getElementById('quiz-next-btn').style.display = 'inline-block';
+      } else {
+        document.getElementById('quiz-progress').style.width = '100%';
+        document.getElementById('quiz-restart-btn').style.display = 'inline-block';
+      }
+    }
+
+    function nextQuiz() {
+      currentQuizIdx++;
+      loadQuizQuestion();
+    }
+
+    // --- SENTENCE BUILDER ---
+    function initBuilder(shuffle = true) {
+      let pool = selectedUnit === 'all' ? [...allBuilderSentences] : allBuilderSentences.filter(b => b.unit === selectedUnit);
+      if (shuffle || selectedUnit === 'all') {
+        pool.sort(() => Math.random() - 0.5);
+      }
+      activeBuilderList = selectedUnit === 'all' ? pool.slice(0, 8) : pool;
+      document.getElementById('builder-total-badge').textContent = activeBuilderList.length;
+      currentBuilderIdx = 0;
+      document.getElementById('builder-restart-btn').style.display = 'none';
+      loadBuilder();
+    }
+
+    function loadBuilder() {
+      const item = activeBuilderList[currentBuilderIdx];
+      document.getElementById('builder-counter').textContent = `Câu ${currentBuilderIdx + 1} / ${activeBuilderList.length} (Unit ${item.unit})`;
+      document.getElementById('builder-progress').style.width = `${(currentBuilderIdx / activeBuilderList.length) * 100}%`;
+      document.getElementById('builder-emoji').textContent = item.emoji;
+      document.getElementById('builder-vi').textContent = `"${item.vi}"`;
+      document.getElementById('builder-feedback').style.display = 'none';
+      document.getElementById('builder-check-btn').style.display = 'inline-block';
+      document.getElementById('builder-next-btn').style.display = 'none';
+
+      selectedWords = [];
+      availableWords = [...item.words].sort(() => Math.random() - 0.5);
+      renderBuilderZones();
+    }
+
+    function renderBuilderZones() {
+      const answerZone = document.getElementById('answer-zone');
+      const wordBank = document.getElementById('word-bank');
+      answerZone.innerHTML = '';
+      wordBank.innerHTML = '';
+
+      selectedWords.forEach((word, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'word-tile';
+        tile.textContent = word;
+        tile.onclick = () => {
+          selectedWords.splice(idx, 1);
+          availableWords.push(word);
+          renderBuilderZones();
+        };
+        answerZone.appendChild(tile);
+      });
+
+      availableWords.forEach((word, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'word-tile';
+        tile.textContent = word;
+        tile.onclick = () => {
+          availableWords.splice(idx, 1);
+          selectedWords.push(word);
+          renderBuilderZones();
+        };
+        wordBank.appendChild(tile);
+      });
+    }
+
+    function resetCurrentBuilder() {
+      loadBuilder();
+    }
+
+    function checkBuilder() {
+      const item = activeBuilderList[currentBuilderIdx];
+      const userSentence = selectedWords.join(' ');
+      const correctSentence = item.words.join(' ');
+      const feedback = document.getElementById('builder-feedback');
+
+      if (selectedWords.length === 0) {
+        feedback.style.display = 'block';
+        feedback.style.background = '#fff3b0';
+        feedback.style.color = '#8d5b00';
+        feedback.textContent = '⚠️ Em hãy bấm chọn các từ ở khung vàng để ghép câu nhé!';
+        return;
+      }
+
+      if (userSentence === correctSentence) {
+        feedback.style.display = 'block';
+        feedback.style.background = '#d8f3dc';
+        feedback.style.color = '#1b4332';
+        feedback.textContent = `🌟 Tuyệt vời! (+15 sao) — ${correctSentence}`;
+        addStars(15);
+        speakText(correctSentence);
+        document.getElementById('builder-check-btn').style.display = 'none';
+        if (currentBuilderIdx < activeBuilderList.length - 1) {
+          document.getElementById('builder-next-btn').style.display = 'inline-block';
+        } else {
+          document.getElementById('builder-progress').style.width = '100%';
+          document.getElementById('builder-restart-btn').style.display = 'inline-block';
+        }
+      } else {
+        feedback.style.display = 'block';
+        feedback.style.background = '#ffe5ec';
+        feedback.style.color = '#800f2f';
+        feedback.textContent = `❌ Chưa khớp thứ tự rồi, em thử sắp xếp lại nhé!`;
+      }
+    }
+
+    function nextBuilder() {
+      currentBuilderIdx++;
+      loadBuilder();
+    }
+
+    // --- INIT ---
+    loadCustomImages();
+    renderUnitChips();
+    renderVocab();
+    renderPatterns();
+    initQuiz(false);
+    initBuilder(false);
+  </script>
+</body>
+</html>
